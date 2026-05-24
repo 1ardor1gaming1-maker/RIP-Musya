@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>R.I.P. Муся — KV/RaMIS Project Group</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #e9e2d9;
+            font-family: 'Segoe UI', 'Roboto', 'Georgia', 'Times New Roman', serif;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 2rem 1rem;
+            position: relative;
+        }
+
+        /* снег — север, память, без мельтешения */
+        .snowflake {
+            position: fixed;
+            top: -10px;
+            background: #ffffff;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 5;
+            opacity: 0.5;
+            box-shadow: 0 0 4px rgba(255, 250, 240, 0.4);
+        }
+
+        .card {
+            position: relative;
+            z-index: 20;
+            max-width: 780px;
+            width: 100%;
+            background: #fffdf9;
+            border-radius: 32px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.03), 0 0 0 1px #ece2d8;
+            padding: 2rem 1.8rem 2.2rem;
+            text-align: center;
+        }
+
+        /* даты */
+        .date-row {
+            display: flex;
+            justify-content: center;
+            align-items: baseline;
+            gap: 0.8rem;
+            font-family: 'Courier New', monospace;
+            font-size: 1rem;
+            color: #8f6b47;
+            margin-bottom: 1rem;
+            flex-wrap: wrap;
+        }
+        .date-num {
+            font-size: 1.2rem;
+            font-weight: 500;
+        }
+
+        h1 {
+            font-size: 3.6rem;
+            font-weight: 450;
+            color: #bc8a5c;
+            letter-spacing: 1.5px;
+            margin: 0.5rem 0 0.25rem;
+            font-family: 'Georgia', serif;
+        }
+
+        .sub {
+            font-size: 0.85rem;
+            color: #9b7856;
+            border-top: 1px solid #efe2d6;
+            border-bottom: 1px solid #efe2d6;
+            display: inline-block;
+            padding: 0.3rem 1rem;
+            margin: 0.8rem 0;
+            background: #fffbf6;
+            border-radius: 40px;
+        }
+
+        .birth-death {
+            display: flex;
+            justify-content: center;
+            gap: 1.2rem;
+            margin: 0.8rem auto 1rem;
+            font-family: 'Courier New', monospace;
+            font-size: 0.85rem;
+            color: #7f623f;
+            background: #fefaf5;
+            padding: 0.3rem 1.2rem;
+            border-radius: 60px;
+            width: fit-content;
+            border: 1px solid #efe3d6;
+        }
+
+        .memory-line {
+            font-size: 0.95rem;
+            line-height: 1.5;
+            color: #5c452e;
+            margin: 1rem 0 1.2rem;
+            padding: 0.4rem;
+        }
+
+        /* аски арт — один раз, ровно */
+        .ascii {
+            background: #fefbf6;
+            border-radius: 28px;
+            padding: 1rem 0.5rem;
+            margin: 1rem 0;
+            font-family: 'Courier New', 'Fira Code', monospace;
+            font-size: 10px;
+            line-height: 1.28;
+            color: #7a5c3c;
+            white-space: pre;
+            overflow-x: auto;
+            border: 1px solid #eedfcb;
+            text-align: left;
+        }
+
+        .signature {
+            font-size: 0.75rem;
+            color: #a07e5a;
+            font-family: monospace;
+            margin: 0.6rem 0 1.2rem;
+        }
+
+        /* блок помощи */
+        .help-block {
+            background: #fef8f2;
+            border-radius: 28px;
+            padding: 1.2rem 1.4rem;
+            margin: 1.4rem 0 1rem;
+            border: 1px solid #ecdbba;
+            text-align: left;
+        }
+
+        .help-title {
+            font-weight: 600;
+            font-size: 0.95rem;
+            color: #b47c48;
+            margin-bottom: 0.5rem;
+        }
+
+        .help-text {
+            font-size: 0.85rem;
+            line-height: 1.48;
+            color: #594126;
+            margin-bottom: 0.8rem;
+        }
+
+        .tag-place {
+            background: #fff3e8;
+            border-radius: 24px;
+            padding: 0.8rem;
+            border: 1px solid #e7cfb5;
+            margin: 0.8rem 0;
+        }
+
+        .tag-content {
+            font-family: 'Courier New', monospace;
+            font-size: 9px;
+            white-space: pre-wrap;
+            word-break: break-word;
+            background: #ffffff;
+            padding: 0.8rem;
+            border-radius: 20px;
+            color: #5b3f26;
+            line-height: 1.3;
+        }
+
+        .copy-btn {
+            background: #e0cfb8;
+            border: none;
+            margin-top: 8px;
+            padding: 6px 16px;
+            border-radius: 40px;
+            font-family: inherit;
+            font-weight: 500;
+            color: #3f2d1b;
+            cursor: pointer;
+            font-size: 0.7rem;
+        }
+        .copy-btn:active {
+            background: #cbb594;
+        }
+
+        .director-note {
+            font-size: 0.65rem;
+            text-align: center;
+            color: #b18b64;
+            margin-top: 1rem;
+            padding-top: 0.6rem;
+            border-top: 1px solid #f0e3d6;
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #cfbea2e6;
+            backdrop-filter: blur(10px);
+            color: #2b2117;
+            padding: 5px 16px;
+            border-radius: 60px;
+            font-size: 0.7rem;
+            font-family: monospace;
+            opacity: 0;
+            transition: opacity 0.2s;
+            pointer-events: none;
+            z-index: 300;
+        }
+
+        @media (max-width: 550px) {
+            .card { padding: 1.4rem; }
+            h1 { font-size: 2.4rem; }
+            .ascii { font-size: 7px; }
+        }
+    </style>
+</head>
+<body>
+
+<div id="snowArea"></div>
+
+<div class="card">
+    <div class="date-row">
+        <span class="date-num">04.10.2023</span>
+        <span>—</span>
+        <span class="date-num">15.05.2026</span>
+    </div>
+
+    <h1>R.I.P. Муся</h1>
+    <div class="sub">
+        лучшая кошка генерального директора компании KV/RaMIS Project Group
+    </div>
+
+    <div class="birth-death">
+        <span>рождение: 4 октября 2023</span>
+        <span>•</span>
+        <span>смерть: 15 мая 2026</span>
+    </div>
+
+    <div class="memory-line">
+        Светлая память. Ты всегда останешься с нами — в тишине, в воспоминаниях, в каждом добром утре.
+    </div>
+
+    <!-- АСКИ АРТ ОДИН РАЗ -->
+    <div class="ascii">
+⣿⣿⣿⠟⠛⠛⠻⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⡟⢋⣩⣉⢻
+⣿⣿⣿⠀⣿⣶⣕⣈⠹⠿⠿⠿⠿⠟⠛⣛⢋⣰⠣⣿⣿⠀⣿
+⣿⣿⣿⡀⣿⣿⣿⣧⢻⣿⣶⣷⣿⣿⣿⣿⣿⣿⠿⠶⡝⠀⣿
+⣿⣿⣿⣷⠘⣿⣿⣿⢏⣿⣿⣋⣀⣈⣻⣿⣿⣷⣤⣤⣿⡐⢿
+⣿⣿⣿⣿⣆⢩⣝⣫⣾⣿⣿⣿⣿⡟⠿⠿⠦⠀⠸⠿⣻⣿⡄⢻
+⣿⣿⣿⣿⣿⡄⢻⣿⣿⣿⣿⣿⣿⣿⣿⣶⣶⣾⣿⣿⣿⣿⠇⣼
+⣿⣿⣿⣿⣿⣿⡄⢿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⡟⣰
+⣿⣿⣿⣿⣿⣿⠇⣼⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⢀⣿
+⣿⣿⣿⣿⣿⠏⢰⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⢸⣿
+⣿⣿⣿⣿⠟⣰⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⠀⣿
+⣿⣿⣿⠋⣴⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⡄⣿
+⣿⣿⠋⣼⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⡇⢸
+⣿⠏⣼⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⡯⢸
+    </div>
+
+    <div class="signature">
+        (R.I.P. Musya. 04.10.2023 – 15.05.2026)<br>
+        with love by KV/RaMIS Project Group.
+    </div>
+
+    <!-- БЛОК ПОМОЩИ (без дубляжа тега внутри) -->
+    <div class="help-block">
+        <div class="help-title">Предлагаем вам помочь</div>
+        <div class="help-text">
+            Вы можете скопировать наш тег и распространять его в крупных чатах и каналах, комментариях, социальных сетях и мессенджерах:<br>
+            Telegram, WhatsApp, Viber, Discord, VK, YouTube, TikTok, Twitter, Signal, Snapchat, IRC, Slack, Teams, а также на форумах и в блогах. Пожалуйста, уважайте правила сообществ, не спамьте и отправляйте тег только в адекватных каналах — например, не в каналах живодёров или людей с садистическими наклонностями. Спасибо вам большое за поддержку памяти.
+        </div>
+
+        <div class="tag-place" id="tagContainer">
+            <div id="tagTextBlock" class="tag-content">
+⣿⣿⣿⠟⠛⠛⠻⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⡟⢋⣩⣉⢻
+⣿⣿⣿⠀⣿⣶⣕⣈⠹⠿⠿⠿⠿⠟⠛⣛⢋⣰⠣⣿⣿⠀⣿
+⣿⣿⣿⡀⣿⣿⣿⣧⢻⣿⣶⣷⣿⣿⣿⣿⣿⣿⠿⠶⡝⠀⣿
+⣿⣿⣿⣷⠘⣿⣿⣿⢏⣿⣿⣋⣀⣈⣻⣿⣿⣷⣤⣤⣿⡐⢿
+⣿⣿⣿⣿⣆⢩⣝⣫⣾⣿⣿⣿⣿⡟⠿⠿⠦⠀⠸⠿⣻⣿⡄⢻
+⣿⣿⣿⣿⣿⡄⢻⣿⣿⣿⣿⣿⣿⣿⣿⣶⣶⣾⣿⣿⣿⣿⠇⣼
+⣿⣿⣿⣿⣿⣿⡄⢿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⡟⣰
+⣿⣿⣿⣿⣿⣿⠇⣼⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⢀⣿
+⣿⣿⣿⣿⣿⠏⢰⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⢸⣿
+⣿⣿⣿⣿⠟⣰⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⠀⣿
+⣿⣿⣿⠋⣴⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⡄⣿
+⣿⣿⠋⣼⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⡇⢸
+⣿⠏⣼⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⡯⢸
+
+(R.I.P. Musya. 04.10.2023 – 15.05.2026)
+with love by KV/RaMIS Project Group.
+            </div>
+            <button class="copy-btn" id="copyTagBtn">📋 скопировать тег</button>
+        </div>
+    </div>
+
+    <div class="director-note">
+        Ждите разработку ОС, с уважением,<br>
+        Генеральный Директор KV/RaMIS Project Group.
+    </div>
+</div>
+
+<div id="toastMsg" class="toast">✓ скопировано</div>
+
+<script>
+    // снегопад
+    const snowDiv = document.getElementById('snowArea');
+    function makeSnow() {
+        const flake = document.createElement('div');
+        flake.classList.add('snowflake');
+        const sz = 2 + Math.random() * 5;
+        flake.style.width = sz + 'px';
+        flake.style.height = sz + 'px';
+        flake.style.left = Math.random() * 100 + '%';
+        flake.style.opacity = 0.3 + Math.random() * 0.5;
+        flake.style.top = '-8px';
+        const dur = 7 + Math.random() * 12;
+        flake.style.transition = `top ${dur}s linear, opacity ${dur * 0.2}s`;
+        snowDiv.appendChild(flake);
+        requestAnimationFrame(() => {
+            flake.style.top = '105%';
+            flake.style.opacity = '0';
+        });
+        setTimeout(() => flake.remove(), dur * 1000);
+    }
+    for(let i=0;i<60;i++) setTimeout(makeSnow, i * 150);
+    setInterval(() => {
+        if(snowDiv.children.length < 70) makeSnow();
+    }, 600);
+
+    // копирование тега (один блок, без дубля)
+    const copyBtn = document.getElementById('copyTagBtn');
+    const tagElem = document.getElementById('tagTextBlock');
+    const toast = document.getElementById('toastMsg');
+
+    copyBtn.addEventListener('click', async () => {
+        let text = tagElem.innerText || tagElem.textContent;
+        if (!text.includes('04.10.2023')) {
+            text = text + "\n\n(R.I.P. Musya. 04.10.2023 – 15.05.2026)\nwith love by KV/RaMIS Project Group.";
+        }
+        try {
+            await navigator.clipboard.writeText(text);
+            toast.style.opacity = '1';
+            setTimeout(() => toast.style.opacity = '0', 1600);
+        } catch(e) {
+            alert("Выдели текст вручную, сорян");
+        }
+    });
+</script>
+</body>
+</html>
